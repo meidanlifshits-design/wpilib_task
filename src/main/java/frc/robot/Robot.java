@@ -33,6 +33,9 @@ public class Robot extends TimedRobot {
 
   @Override
   public void autonomousInit() {
+    System.out.println("autonomus");
+    m_robotContainer.intake.open();
+    
     m_autonomousCommand = m_robotContainer.getAutonomousCommand();
 
     if (m_autonomousCommand != null) {
@@ -48,6 +51,8 @@ public class Robot extends TimedRobot {
 
   @Override
   public void teleopInit() {
+      System.out.println("teleop");
+      m_robotContainer.intake.close();
     if (m_autonomousCommand != null) {
       m_autonomousCommand.cancel();
     }
