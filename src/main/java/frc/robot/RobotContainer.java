@@ -5,9 +5,16 @@
 package frc.robot;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
+import frc.robot.commands.OpenIntakeWithTimeout;
+import frc.robot.subsystems.Intake;
+
+
 
 public class RobotContainer {
+  public Intake intake = new Intake();
+  public OpenIntakeWithTimeout openIntakeCommand = new OpenIntakeWithTimeout(4, intake);
+
+
   public RobotContainer() {
     configureBindings();
   }
@@ -15,6 +22,6 @@ public class RobotContainer {
   private void configureBindings() {}
 
   public Command getAutonomousCommand() {
-    return Commands.print("No autonomous command configured");
+    return openIntakeCommand;
   }
 }
