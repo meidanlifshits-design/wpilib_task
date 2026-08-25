@@ -34,10 +34,14 @@ public class Robot extends TimedRobot {
   @Override
   public void autonomousInit() {
     System.out.println("autonomus");
-    m_autonomousCommand = m_robotContainer.getAutonomousCommand();
+    //m_autonomousCommand = m_robotContainer.getAutonomousCommand();
+    // m_robotContainer.joystickSim.setRawButton(1, false);
+    // m_robotContainer.joystickSim.setRawButton(1, true);
+    
+
 
     if (m_autonomousCommand != null) {
-      m_autonomousCommand.schedule();
+      //m_autonomousCommand.schedule();
     }
   }
 
@@ -48,7 +52,7 @@ public class Robot extends TimedRobot {
   public void autonomousExit() {}
 
   @Override
-  public void teleopInit() {
+  public void teleopInit() {                                                  
       System.out.println("teleop");
       m_robotContainer.intake.close();
     if (m_autonomousCommand != null) {
