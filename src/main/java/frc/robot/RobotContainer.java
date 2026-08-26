@@ -15,8 +15,7 @@ import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.CommandPS5Controller;
 public class RobotContainer {
   public Intake intake = new Intake();
-  public OpenIntakeWithTimeout openIntakeCommand = new OpenIntakeWithTimeout(4, intake);
-  CommandPS5Controller joystick = new CommandPS5Controller(Constants.OperatorConstants.kDriverControllerPort);
+  //CommandPS5Controller joystick = new CommandPS5Controller(Constants.OperatorConstants.kDriverControllerPort);
   //public ClawArm clawarm = new ClawArm();
   //public SnapClaw snapClawCommand = new SnapClaw(clawarm);//
   //Command sequenceTimeoutAndSnap = Commands.sequence(
@@ -33,12 +32,11 @@ public class RobotContainer {
   private void configureBindings() {
     //new JoystickButton(joystick, 1)
       //     .onTrue(openIntakeCommand);
-      joystick.cross().whileTrue(openIntakeCommand);
+      //joystick.cross().whileTrue(openIntakeCommand);
   }
 
-  public Command getAutonomousCommand() {
-    return openIntakeCommand;
+  //public Command getAutonomousCommand() {
+    //return openIntakeCommand;
     
-  }
-}//warning at edu.wpi.first.wpilibj.DriverStation.reportJoystickUnpluggedWarning(DriverStation.java:1345):
-// Joystick Button 1 on port 0 not available, check if controller is plugged in
+  //}
+}
