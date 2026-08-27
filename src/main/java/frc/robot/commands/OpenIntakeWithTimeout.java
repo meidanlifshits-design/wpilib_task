@@ -3,7 +3,7 @@ package frc.robot.commands;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.Intake;
-import frc.robot.subsystems.Intake.SystemState;
+import frc.robot.subsystems.Intake.IntakeSystemState;
 import edu.wpi.first.wpilibj.Timer;
 
 public class OpenIntakeWithTimeout extends Command {
@@ -19,20 +19,20 @@ public class OpenIntakeWithTimeout extends Command {
 
     @Override
     public void initialize() {
-      intke.setWantedSystemState(SystemState.OPEN);
+      intke.setWantedSystemState(IntakeSystemState.OPEN);
       m_timer.reset();
       m_timer.start();
     }
     @Override
     public void execute() {
       if (m_timer.get()>=duration){                    
-        intke.setWantedSystemState(SystemState.CLOSE);
+        intke.setWantedSystemState(IntakeSystemState.CLOSE);
         isItClose = true;
       }
     }
     @Override
     public void end(boolean inturrupted){
-      intke.setWantedSystemState(SystemState.CLOSE);
+      intke.setWantedSystemState(IntakeSystemState.CLOSE);
 
     }
     @Override

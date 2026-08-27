@@ -3,22 +3,47 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
  
 
 
+
 public class ClawArm extends SubsystemBase{
-    boolean isItOpen = false;
+    public enum ClawArmSystemState {
+        IDLE,
+        GAPE,
+        SNAP
+    }
+    private ClawArmSystemState wantedSystemState = ClawArmSystemState.IDLE;
+    private ClawArmSystemState currentSystemState = ClawArmSystemState.IDLE;
+
+    @Override
     public void periodic() {
-        if (isItOpen){
-            System.out.println("system is snaped");
+        currentSystemState = handleStateTransition();
+
+        switch(currentSystemState){
+            case IDLE:
+                System.out.println("claw arm system is IDLE");
+                break;
+            case GAPE:
+                System.out.println("claw arm system is GAPE");
+                break;
+            case SNAP:
+                System.out.println("claw arm ystem is SNAP");
+                break;
         }
-        if (! isItOpen){
-            System.out.println("system is gaped");
-        }
     }
-    public void snap() {
-        isItOpen = true;
+    private ClawArmSystemState handleStateTransition(){
+        return wantedSystemState;
     }
-    public void gape() {
-        isItOpen = false;
+    public void setWantedSystemState(ClawArmSystemState wantedSystemState){
+        this.wantedSystemState = wantedSystemState;
     }
-    
+
+
+
+
+
 }
+
+
+
+
+
 

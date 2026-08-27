@@ -7,7 +7,9 @@ package frc.robot;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import frc.robot.subsystems.Intake.SystemState;
+import frc.robot.subsystems.Intake.IntakeSystemState;
+import frc.robot.subsystems.SuperStructure.SuperState;
+
 
 public class Robot extends TimedRobot {
   private Command m_autonomousCommand;
@@ -35,7 +37,8 @@ public class Robot extends TimedRobot {
   @Override
   public void autonomousInit() {
     System.out.println("autonomus");
-    m_robotContainer.intake.setWantedSystemState(SystemState.OPEN);
+    m_robotContainer.superStructure.setWantedState(SuperState.OPEN);
+    //m_robotContainer.intake.setWantedSystemState(IntakeSystemState.OPEN);
     //m_autonomousCommand = m_robotContainer.getAutonomousCommand();
     // m_robotContainer.joystickSim.setRawButton(1, false);
     // m_robotContainer.joystickSim.setRawButton(1, true);
@@ -56,7 +59,7 @@ public class Robot extends TimedRobot {
   @Override
   public void teleopInit() {                                                  
       System.out.println("teleop");
-      m_robotContainer.intake.setWantedSystemState(SystemState.CLOSE);
+      //m_robotContainer.intake.setWantedSystemState(IntakeSystemState.CLOSE);
     if (m_autonomousCommand != null) {
       m_autonomousCommand.cancel();
     }

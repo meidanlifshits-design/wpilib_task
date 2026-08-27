@@ -3,13 +3,13 @@ package frc.robot.subsystems;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Intake extends SubsystemBase {
-    public enum SystemState {
+    public enum IntakeSystemState {
         IDLE,
         OPEN,
         CLOSE
     }
-    private SystemState wantedSystemState = SystemState.IDLE;
-    private SystemState currentSystemState = SystemState.IDLE;
+    private IntakeSystemState wantedSystemState = IntakeSystemState.IDLE;
+    private IntakeSystemState currentSystemState = IntakeSystemState.IDLE;
 
     @Override
     public void periodic() {
@@ -17,20 +17,20 @@ public class Intake extends SubsystemBase {
 
         switch(currentSystemState){
             case IDLE:
-                System.out.println("System is IDLE");
+                System.out.println("intake system is IDLE");
                 break;
             case OPEN:
-                System.out.println("System is OPEN");
+                System.out.println("intake system is OPEN");
                 break;
             case CLOSE:
-                System.out.println("System is CLOSE");
+                System.out.println("intake system is CLOSE");
                 break;
         }
     }
-    private SystemState handleStateTransition(){
+    private IntakeSystemState handleStateTransition(){
         return wantedSystemState;
     }
-    public void setWantedSystemState(SystemState wantedSystemState){
+    public void setWantedSystemState(IntakeSystemState wantedSystemState){
         this.wantedSystemState = wantedSystemState;
     }
 }
