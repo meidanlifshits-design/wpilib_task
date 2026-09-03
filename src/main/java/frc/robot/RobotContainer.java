@@ -8,14 +8,24 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.commands.OpenIntakeWithTimeout;
 //import frc.robot.commands.SnapClaw;
 import frc.robot.subsystems.ClawArm;
-import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.SuperStructure;
+import frc.robot.subsystems.IntakeSubSystem.Intake;
+import frc.robot.subsystems.IntakeSubSystem.IntakeIO;
+import frc.robot.subsystems.IntakeSubSystem.IntakeIOCTRE;
+import frc.robot.subsystems.IntakeSubSystem.IntakeIOSIM;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.CommandPS5Controller;
 public class RobotContainer {
-  public SuperStructure superStructure = new SuperStructure();
+  
+  
+
+  
+  Intake intake = new Intake(new IntakeIOSIM());
+  ClawArm clawArm = new ClawArm();
+  public SuperStructure superStructure = new SuperStructure(intake, clawArm);
+  
   //CommandPS5Controller joystick = new CommandPS5Controller(Constants.OperatorConstants.kDriverControllerPort);
   //public ClawArm clawarm = new ClawArm();
   //public SnapClaw snapClawCommand = new SnapClaw(clawarm);//

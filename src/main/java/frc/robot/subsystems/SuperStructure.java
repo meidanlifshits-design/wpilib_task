@@ -2,12 +2,18 @@ package frc.robot.subsystems;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.subsystems.ClawArm.ClawArmSystemState;
-import frc.robot.subsystems.Intake.IntakeSystemState;
+import frc.robot.subsystems.IntakeSubSystem.Intake;
+import frc.robot.subsystems.IntakeSubSystem.Intake.IntakeSystemState;
 
 public class SuperStructure extends SubsystemBase {
-    Intake intake = new Intake();
-    ClawArm clawArm = new ClawArm();
-
+    // Intake intake = new Intake();
+    // ClawArm clawArm = new ClawArm();
+    private final Intake intake;
+    private final ClawArm clawArm;
+    public SuperStructure(Intake intake,ClawArm clawArm){
+        this.intake = intake;
+        this.clawArm = clawArm;
+    }
     
 
 
