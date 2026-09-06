@@ -26,7 +26,7 @@ public class IntakeIOCTRE implements IntakeIO{
     protected final TalonFX openingMotor;
     private BaseStatusSignal rollerPositionSignal;
     private BaseStatusSignal rollerVelocitySignal;
-    private BaseStatusSignal rollerVolatageSignal;
+    private BaseStatusSignal rollerVoltageSignal;
     private BaseStatusSignal rollerStatorCurrentSignal;
     private BaseStatusSignal rollerSupplyCurrentSignal;
     private BaseStatusSignal rollerTemperatureSignal;
@@ -34,7 +34,7 @@ public class IntakeIOCTRE implements IntakeIO{
     
     private BaseStatusSignal openingMotorPositionSignal;
     private BaseStatusSignal openingMotorVelocitySignal;
-    private BaseStatusSignal openingMotorVolatageSignal;
+    private BaseStatusSignal openingMotorVoltageSignal;
     private BaseStatusSignal openingMotorStatorCurrentSignal;
     private BaseStatusSignal openingMotorSupplyCurrentSignal;
     private BaseStatusSignal openingMotorTemperatureSignal;
@@ -46,14 +46,14 @@ public class IntakeIOCTRE implements IntakeIO{
 
         rollerPositionSignal = roller.getPosition();
         rollerVelocitySignal = roller.getVelocity();
-        rollerVolatageSignal = roller.getMotorVoltage();
+        rollerVoltageSignal = roller.getMotorVoltage();
         rollerStatorCurrentSignal = roller.getStatorCurrent();
         rollerSupplyCurrentSignal = roller.getSupplyCurrent();
         rollerTemperatureSignal = roller.getDeviceTemp();
         
         openingMotorPositionSignal = openingMotor.getPosition();    
         openingMotorVelocitySignal = openingMotor.getVelocity();
-        openingMotorVolatageSignal = openingMotor.getMotorVoltage();
+        openingMotorVoltageSignal = openingMotor.getMotorVoltage();
         openingMotorStatorCurrentSignal = openingMotor.getStatorCurrent();
         openingMotorSupplyCurrentSignal = openingMotor.getSupplyCurrent();
         openingMotorTemperatureSignal = openingMotor.getDeviceTemp();
@@ -61,13 +61,13 @@ public class IntakeIOCTRE implements IntakeIO{
         signals = new BaseStatusSignal[] {
             rollerPositionSignal,
             rollerVelocitySignal,
-            rollerVolatageSignal,
+            rollerVoltageSignal,
             rollerStatorCurrentSignal,
             rollerSupplyCurrentSignal,
             rollerTemperatureSignal,
             openingMotorPositionSignal,
             openingMotorVelocitySignal,
-            openingMotorVolatageSignal,
+            openingMotorVoltageSignal,
             openingMotorStatorCurrentSignal,
             openingMotorSupplyCurrentSignal,
             openingMotorTemperatureSignal
@@ -87,14 +87,14 @@ public class IntakeIOCTRE implements IntakeIO{
         BaseStatusSignal.refreshAll(signals);
         inputs.rollerPosition = rollerPositionSignal.getValueAsDouble();
         inputs.rollerVelocity = rollerVelocitySignal.getValueAsDouble();
-        inputs.rollerVoltage = rollerVolatageSignal.getValueAsDouble();
+        inputs.rollerVoltage = rollerVoltageSignal.getValueAsDouble();
         inputs.rollerStatorCurrent = rollerStatorCurrentSignal.getValueAsDouble();
         inputs.rollerSupplyCurrent = rollerSupplyCurrentSignal.getValueAsDouble();
         inputs.rollerTemperature = rollerTemperatureSignal.getValueAsDouble();
         inputs.rollerIsConnected = roller.isConnected();
         inputs.openingMotorPosition = openingMotorPositionSignal.getValueAsDouble();
         inputs.openingMotorVelocity = openingMotorVelocitySignal.getValueAsDouble();
-        inputs.openingMotorVoltage = openingMotorVolatageSignal.getValueAsDouble();
+        inputs.openingMotorVoltage = openingMotorVoltageSignal.getValueAsDouble();
         inputs.openingMotorStatorCurrent = openingMotorStatorCurrentSignal.getValueAsDouble();
         inputs.openingMotorSupplyCurrent = openingMotorSupplyCurrentSignal.getValueAsDouble();
         inputs.openingMotorTemperature = openingMotorTemperatureSignal.getValueAsDouble();

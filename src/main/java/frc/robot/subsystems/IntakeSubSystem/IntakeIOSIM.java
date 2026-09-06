@@ -9,8 +9,11 @@ import com.ctre.phoenix6.sim.TalonFXSimState;
 import edu.wpi.first.math.system.LinearSystem;
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.system.plant.LinearSystemId;
+import edu.wpi.first.units.measure.Angle;
+import edu.wpi.first.wpilibj.RobotController;
 import edu.wpi.first.wpilibj.motorcontrol.Talon;
 import edu.wpi.first.wpilibj.simulation.DCMotorSim;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class IntakeIOSIM extends IntakeIOCTRE{
     private final TalonFXSimState rollerMotorSim;
@@ -43,9 +46,8 @@ public class IntakeIOSIM extends IntakeIOCTRE{
         super.updateInputs(inputs);
     }
     public void updateSimulation(){
-        double batteryVoltage = INtakeConstants.ROBOT_BATTERY_VOLT;
-        rollerMotorSim.setSupplyVoltage(batteryVoltage);
-        openingMotorSim.setSupplyVoltage(batteryVoltage);
+        rollerMotorSim.setSupplyVoltage(RobotController.getBatteryVoltage());
+        openingMotorSim.setSupplyVoltage(RobotController.getBatteryVoltage());
 
         rollerPhysicsSim.setInputVoltage(rollerMotorSim.getMotorVoltage());
         openingMotorPhysicsSim.setInputVoltage(openingMotorSim.getMotorVoltage());
@@ -55,5 +57,16 @@ public class IntakeIOSIM extends IntakeIOCTRE{
 
         rollerMotorSim.setRawRotorPosition(rollerPhysicsSim.getAngularPosition().times(INtakeConstants.ROLLER_GEAR_RATIO));
         openingMotorSim.setRawRotorPosition(openingMotorPhysicsSim.getAngularPosition().times(INtakeConstants.OPENING_MOTOR_GEAR_RATIO));
+
+        rollerMotorSim.setRotorVelocity(
+        rollerPhysicsSim.getAngularVelocity().times(INtakeConstants.ROLLER_GEAR_RATIO)
+        );
+        openingMotorSim.setRotorVelocity(
+        openingMotorPhysicsSim.getAngularVelocity().times(INtakeConstants.OPENING_MOTOR_GEAR_RATIO)
+        );
+        
+        
+        
+        
     }
 }

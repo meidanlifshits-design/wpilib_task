@@ -6,7 +6,6 @@ public interface IntakeIO {
     default void setRollerSpeed(double speed) {}
     default void setOpeningMotorSpeed(double speed) {}
     default void updateInputs(IntakeIOInputs inputs) {}
-    
     public class IntakeIOInputs {
         public double rollerPosition = 0.0;
         public double rollerVelocity = 0.0;
