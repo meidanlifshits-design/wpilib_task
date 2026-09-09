@@ -54,7 +54,7 @@ public class IntakeIOSIM extends IntakeIOCTRE{
 
         rollerPhysicsSim.update(0.02);
         openingMotorPhysicsSim.update(0.02);
-
+        
         rollerMotorSim.setRawRotorPosition(rollerPhysicsSim.getAngularPosition().times(INtakeConstants.ROLLER_GEAR_RATIO));
         openingMotorSim.setRawRotorPosition(openingMotorPhysicsSim.getAngularPosition().times(INtakeConstants.OPENING_MOTOR_GEAR_RATIO));
 

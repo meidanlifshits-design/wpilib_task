@@ -1,7 +1,8 @@
 package frc.robot.subsystems;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.subsystems.ClawArm.ClawArmSystemState;
+import frc.robot.subsystems.ClawArmSubSystem.ClawArm;
+import frc.robot.subsystems.ClawArmSubSystem.ClawArm.ClawArmSystemState;
 import frc.robot.subsystems.IntakeSubSystem.Intake;
 import frc.robot.subsystems.IntakeSubSystem.Intake.IntakeSystemState;
 
